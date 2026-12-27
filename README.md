@@ -59,7 +59,7 @@
 
 ## 제한 사항과 출처
 
-- 일치율은 음성 인식 문자열과 기준 단어의 유사도를 계산한 값입니다.
+- 일치율은 음성 인식 문자열과 기준 단어의 유사도를 계산한 값입니다. 계산은 `PronunciationSimilarity`에 있으며 `./gradlew testDebugUnitTest`로 확인합니다(`google-services.json` 필요).
 - Firebase 설정 파일과 학습 단어 데이터는 공개 저장소에 포함하지 않았습니다.
 - 학습 성취도 화면은 최종 발표 자료에 포함된 화면이며, 현재 공개 코드에서는 저장 기록을 차트로 연결하는 로직을 확인할 수 없습니다.
 - 음성 입력과 재생에는 Android [SpeechRecognizer](https://developer.android.com/reference/android/speech/SpeechRecognizer), [TextToSpeech](https://developer.android.com/reference/android/speech/tts/TextToSpeech)를 사용합니다.

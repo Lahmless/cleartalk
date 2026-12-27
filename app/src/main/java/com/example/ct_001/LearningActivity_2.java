@@ -206,7 +206,7 @@ public class LearningActivity_2 extends AppCompatActivity {
     }
 
     private void compareResults(String resultText) {
-        int similarity = calculateSimilarity(targetText, resultText);
+        int similarity = PronunciationSimilarity.percent(targetText, resultText);
         String currentDate = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(new Date());
 
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
@@ -220,29 +220,6 @@ public class LearningActivity_2 extends AppCompatActivity {
         saveLearningData(currentUser.getUid(), currentDate, similarity);
 
         Toast.makeText(this, "일치율: " + similarity + "%", Toast.LENGTH_LONG).show();
-    }
-
-    private int calculateSimilarity(String target, String input) {
-        if (target.isEmpty() && input.isEmpty()) {
-            return 100;
-        }
-
-        int editDistance = calculateEditDistance(target, input);
-        int maxLength = Math.max(target.length(), input.length());
-        return (int) ((1 - (double) editDistance / maxLength) * 100);
-    }
-
-    private int calculateEditDistance(String str1, String str2) {
-        int[][] dp = new int[str1.length() + 1][str2.length() + 1];
-        for (int i = 0; i <= str1.length(); i++) {
-            for (int j = 0; j <= str2.length(); j++) {
-                if (i == 0) dp[i][j] = j;
-                else if (j == 0) dp[i][j] = i;
-                else if (str1.charAt(i - 1) == str2.charAt(j - 1)) dp[i][j] = dp[i - 1][j - 1];
-                else dp[i][j] = 1 + Math.min(dp[i - 1][j - 1], Math.min(dp[i - 1][j], dp[i][j - 1]));
-            }
-        }
-        return dp[str1.length()][str2.length()];
     }
 
     private void saveLearningData(String userId, String timestamp, int accuracy) {
